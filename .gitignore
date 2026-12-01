@@ -10,6 +10,19 @@ dist/
 screenshots/
 *.log
 
+# source / unoptimized images never go in the repo; only web-ready files in public/
+*.psd
+*.ai
+*.tif
+*.tiff
+*.heic
+*.raw
+*.cr2
+*.nef
+*.dng
+originals/
+raw/
+
 # Windows
 desktop.ini
 Thumbs.db
