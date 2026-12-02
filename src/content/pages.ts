@@ -10,6 +10,16 @@ export const meetingsPage = {
   // Content pack section 16 replaces the "Click here for ..." labels.
   printed: 'Current PRINTED meeting list',
   seventh: '7th Tradition Donation Information',
+  /** The Area Service box on the printed list. Place and address come from servicePage. */
+  printArea: {
+    title: 'Bergen Area Service Committee',
+    when: '3rd Tuesday of every month, 7:30pm',
+    contactLabel: 'Contact',
+    updatesLabel: 'Meeting changes',
+    updatesEmail: 'meetings@bergenarea.org',
+    webLabel: 'Full list with Zoom links, maps and updates',
+    webText: 'BergenArea.org/meetings',
+  },
 };
 
 export const servicePage = {

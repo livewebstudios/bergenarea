@@ -61,6 +61,13 @@
 .pr-logo { width: 12rem; }
 .pr-title { font-size: clamp(2rem, 1.5rem + 2vw, 3rem); }
 .pr-meta { color: var(--muted); font-size: 0.9375rem; }
+.pr-area { display: grid; gap: var(--space-3) var(--space-5); margin-top: var(--space-5); padding: var(--space-4) var(--space-5); border: 1.5px solid var(--ink); border-radius: var(--radius-card); font-size: 0.9375rem; break-inside: avoid; }
+@media (min-width: 48rem) { .pr-area { grid-template-columns: 1fr 1fr; } }
+.pr-area__title { font: 600 0.8125rem/1.3 var(--font-body); letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 0.35rem; }
+.pr-area__list { display: grid; gap: 0.35rem; }
+.pr-area__list dt { font-size: 0.8125rem; color: var(--muted); }
+.pr-area__list dd { font-weight: 600; }
+.pr-area a { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
 .pr-day { margin-top: var(--space-5); break-inside: auto; }
 .pr-day__name { font-size: 1.75rem; padding-bottom: 0.25rem; border-bottom: 1.5px solid var(--tan); break-after: avoid; }
 .pr-table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
@@ -90,6 +97,8 @@
   .pr-logo { width: 9rem; }
   .pr-title { font-size: 22pt; }
   .pr-table { font-size: 9pt; }
+  .pr-area { grid-template-columns: 1fr 1fr; font-size: 9pt; padding: 0.12in 0.16in; }
+  .pr-area__list dt { font-size: 8pt; }
   .pr-day__name { font-size: 14pt; }
   .pr-legend dl { font-size: 8pt; }
 }

@@ -4,9 +4,9 @@ import Logo from '../../../components/shared/Logo.astro';
 import '../../../styles/meetings.css';
 import Site from '../../../layouts/Site.astro';
 import { Icon } from '../../../components/shared/icons/Icon';
-import { meetingsPage } from '../../../content/pages';
+import { meetingsPage, servicePage } from '../../../content/pages';
 import { deck, ui } from '../../../content/deck';
-import { href } from '../../../lib/href';
+import { href, R } from '../../../lib/href';
 import { loadMeetings } from '../../../lib/load';
 import { DAY_NAMES } from '../../../lib/time';
 import { placeLine } from '../../../lib/finder';
@@ -32,6 +32,18 @@ const legend = (() => {
         </div>
         <p class="pr-actions"><button type="button" class="d1-btn d1-btn--lg" data-print><Icon name="clipboard" />{ui.printOrSave}</button></p>
       </header>
+
+      <aside class="pr-area" aria-label={meetingsPage.printArea.title}>
+        <div>
+          <h2 class="pr-area__title">{meetingsPage.printArea.title}</h2>
+          <p><strong>{meetingsPage.printArea.when}</strong><br />{servicePage.what.place}, {servicePage.what.address}</p>
+        </div>
+        <dl class="pr-area__list">
+          <div><dt>{meetingsPage.printArea.contactLabel}</dt><dd><a href={`mailto:${deck.site.email}`}>{deck.site.email}</a></dd></div>
+          <div><dt>{meetingsPage.printArea.updatesLabel}</dt><dd><a href={`mailto:${meetingsPage.printArea.updatesEmail}`}>{meetingsPage.printArea.updatesEmail}</a></dd></div>
+          <div><dt>{meetingsPage.printArea.webLabel}</dt><dd><a href={href(R.meetings)}>{meetingsPage.printArea.webText}</a></dd></div>
+        </dl>
+      </aside>
 
       {days.map((d) => (
         <section class="pr-day">
