@@ -41,7 +41,7 @@ const legend = (() => {
               {d.list.map((m) => (
                 <tr>
                   <td class="pr-time">{m.timeLabel}</td>
-                  <td class="pr-name"><strong>{m.name}</strong>{m.wheelchair && <span class="pr-wc"> (WC)</span>}<br /><span class="pr-place">{placeLine(m)}{m.venue !== 'virtual' && m.address && m.locationName ? `, ${m.address}` : ''}</span>{m.locationInfo && <><br /><span class="pr-place">{m.locationInfo}</span></>}</td>
+                  <td class="pr-name"><strong>{m.name}</strong>{m.wheelchair && <span class="pr-wc"> (WC)</span>}<br /><span class="pr-place">{placeLine(m)}{m.venue !== 'virtual' && m.address && m.locationName ? `, ${m.address}` : ''}</span>{m.locationInfo && <><br /><span class="pr-place">{m.locationInfo}</span></>}{m.virtualInfo && <><br /><span class="pr-online">{m.virtualInfo}</span></>}{(m.virtualLink || m.phone) && <><br /><span class="pr-online">{m.virtualLink && <a href={m.virtualLink} target="_blank" rel="noopener noreferrer">{m.virtualLink.replace(/^https?:\/\//, '')}</a>}{m.virtualLink && m.phone && ' · '}{m.phone && `${ui.callIn}: ${m.phone}`}</span></>}</td>
                   <td class="pr-formats">{m.formats.map((f) => f.code).join(', ')}</td>
                 </tr>
               ))}
